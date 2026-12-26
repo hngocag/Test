@@ -1,0 +1,13 @@
+protocol,prediction_week,split,enrollments,target_1
+C,4,Train,10419,4580
+C,4,Validation,5933,2873
+C,4,Test,9213,3758
+C,8,Train,10096,4255
+C,8,Validation,5671,2611
+C,8,Test,8878,3422
+B_v2,4,Train,19269,8504
+B_v2,4,Validation,4129,1823
+B_v2,4,Test,4130,1823
+B_v2,8,Train,18561,7794
+B_v2,8,Validation,3978,1671
+B_v2,8,Test,3977,1670
