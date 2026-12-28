@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from scoring import read, score
+from recurrent import sequence_scores
 
 st.set_page_config(page_title="OULAD · Cảnh báo sớm", layout="wide")
 root = Path(__file__).parent
@@ -15,7 +16,7 @@ week = st.sidebar.radio("Tuần quan sát", [4, 8], horizontal=True)
 st.sidebar.caption(f"Dùng hoạt động từ ngày 0 đến hết ngày {week*7-1}. Kết quả phục vụ nghiên cứu hồi cứu.")
 
 if page == "Dự báo thử":
-    st.subheader(f"Mô phỏng tuần {week} · Logistic Regression")
+    st.subheader(f"Mô phỏng tuần {week} · So sánh 4 mô hình")
     st.write("Chọn một trong 12 ca phân tích lỗi hoặc nhập tình huống mới. Nhấp đúp vào ô để sửa, sau đó nhấn Enter.")
     weekly = read("weekly")
     case = st.sidebar.selectbox("Hồ sơ minh họa", [*weekly.case_id.unique(), "Tự nhập"])
@@ -45,12 +46,26 @@ if page == "Dự báo thử":
             st.stop()
         alert = probability >= lr.locked_threshold
         delta = None if custom else f"{(probability-lr.p_risk)*100:+.2f} điểm % so với gốc"
-        st.metric("Điểm nguy cơ", f"{probability:.2%}", delta, delta_color="inverse")
+        st.metric("Điểm nguy cơ · Logistic Regression", f"{probability:.2%}", delta, delta_color="inverse")
         st.progress(float(probability))
         (st.warning if alert else st.success)("Đạt ngưỡng cảnh báo" if alert else "Dưới ngưỡng cảnh báo")
         st.caption(f"Ngưỡng đã khóa {lr.locked_threshold:.2%} · {lr.run_id}")
         st.caption("Điểm mô hình không phải kết luận chắc chắn về kết quả học tập.")
-    st.subheader("Yếu tố nào làm thay đổi điểm?")
+    st.subheader("Dự báo từ dữ liệu đang nhập")
+    live = {lr.run_id: (probability, lr.locked_threshold), **sequence_scores(edited)}
+    rows = []
+    for run, (value, threshold) in live.items():
+        label = "LR nhóm B" if run == lr.run_id else ("LSTM" if "SQ01" in run else "GRU")
+        if "IMP01" in run:
+            label += " + chú ý"
+        rows.append({"Mô hình": label, "Điểm (%)": value * 100, "Ngưỡng": f"{threshold:.2%}",
+                     "Quyết định": "Cảnh báo" if value >= threshold else "Dưới ngưỡng",
+                     "Cấu hình": run})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, column_config={
+        "Điểm (%)": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.2f")
+    })
+    st.caption("Mỗi mô hình có ngưỡng riêng. Phiên bản có chú ý dùng GRU ở tuần 4 và LSTM ở tuần 8. Các điểm được tính lại khi sửa bảng.")
+    st.subheader("Yếu tố nào làm thay đổi điểm Logistic Regression?")
     st.caption("Đóng góp vào log-odds so với mức trung bình tập Train. Giá trị dương làm tăng điểm, âm làm giảm điểm. Đây là quan hệ trong mô hình, không thể hiện nhân quả.")
     impact.index.name = "Đặc trưng"
     st.bar_chart(impact.sort_values().rename("Đóng góp").to_frame(), horizontal=True, color="#167C80", height=300)

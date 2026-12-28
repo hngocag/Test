@@ -2,9 +2,22 @@
 
 from scoring import ROOT, read, score
 import pandas as pd
+from recurrent import sequence_scores
 
 
 class DemoTests(unittest.TestCase):
+    def test_sequence_models(self):
+        refs = pd.concat([read("recurrent_reference"), read("cases").query("role == 'IMP01'")])
+        targets = refs.set_index(["case_id", "run_id"]).p_risk
+        seen = set()
+        for (case, week), frame in read("weekly").groupby(["case_id", "horizon"]):
+            for run, (value, threshold) in sequence_scores(frame).items():
+                expected = targets.loc[case, run]
+                self.assertAlmostEqual(value, expected, delta=1e-6)
+                self.assertEqual(value >= threshold, expected >= threshold)
+                seen.add((case, run))
+        self.assertEqual(len(seen), 72)
+
     def test_saved_probabilities(self):
         cases = read("cases").query("role == 'LR_B'")
         self.assertEqual(len(cases), 24)

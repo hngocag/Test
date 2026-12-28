@@ -18,7 +18,7 @@ Trên Streamlit Community Cloud, chọn nhánh main và tệp app.py.
 
 - Notebook 01–06 cung cấp phân bố kết quả, nhãn Fail/Withdrawn, cửa sổ [0,28) và [0,56), đặc trưng và phân tập. data/scaler.csv lưu trung bình và độ lệch chuẩn tổng thể của 10 biến nhóm B sau điền trung vị trên Train giao thức C theo từng mốc.
 - Notebook 07–10 cung cấp bảng k19_test_all_metrics và k19_test_all_alert_budget cho 44 cấu hình chính. AP là Average Precision. F1 trong giao diện là F1 lớp nguy cơ tại ngưỡng đã khóa.
-- Notebook 11 cung cấp các bảng tổng hợp lỗi, hệ số LR, 12 ca mã hóa CASE, hành vi tuần và độ nhạy REF01. Chỉ LR-B tính điểm trực tiếp, giả định 7 ngày quan sát mỗi tuần. RF, GRU, LSTM và IMP01 dùng kết quả lưu sẵn của hồ sơ gốc. Các ca phân tích lỗi không đại diện cho toàn bộ tập Test.
+- Notebook 11 cung cấp các bảng tổng hợp lỗi, hệ số LR, 12 ca mã hóa CASE, hành vi tuần và độ nhạy REF01. LR-B, LSTM, GRU và IMP01 tính trực tiếp với 7 ngày quan sát mỗi tuần. RF nhóm A chỉ có trong kết quả lưu sẵn. recurrent.py dùng NumPy với trọng số xuất từ 6 checkpoint C seed 42 và tham số Train của K17 trong data/recurrent.npz. Các ca phân tích lỗi không đại diện cho toàn bộ tập Test.
 - Notebook 12 cung cấp k21_clean_checkpoint_summary. Giao diện hiển thị kết quả đã lưu và không huấn luyện lại mô hình.
 
 Ứng dụng chạy độc lập với các bảng trích xuất, không cần notebook, dữ liệu định danh hay checkpoint. Kết quả hồi cứu chỉ dùng minh họa.
@@ -27,6 +27,7 @@ Trên Streamlit Community Cloud, chọn nhánh main và tệp app.py.
 
     python -m unittest test_demo
 
-Đối chiếu 24 điểm LR-B với sai số tuyệt đối tối đa 1e-8, quyết định cảnh báo, 44 ma trận nhầm lẫn và 88 ngân sách.
+Kiểm tra 72 điểm mô hình chuỗi với sai số tối đa 1e-6 và 24 điểm LR-B với sai số tuyệt đối tối đa 1e-8, quyết định cảnh báo, 44 ma trận nhầm lẫn và 88 ngân sách.
 
 Chạy thêm python smoke_ui.py để kiểm tra các màn hình.
+
