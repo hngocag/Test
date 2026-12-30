@@ -1,0 +1,9 @@
+rq,horizon,hypothesis,validation_delta_ap_pp,test_delta_ap_pp,conclusion,limitation
+RQ1,4,Masked Temporal Attention tăng AP so với mô hình cha.,-0.15454359257905947,-0.8017229183684157,Attention thấp hơn parent ở cả ba seed Test.,Ba seed dùng chung phân tập.
+RQ2,4,Attention vượt masked mean pooling.,0.2977943140724304,-0.30827058714337774,AP Test thấp hơn đối chứng.,IMP02 chỉ có seed 42.
+RQ3,4,Xáo trộn thứ tự tuần làm giảm AP.,-1.2629677996756516,-1.7738060468073136,AP Test thấp hơn đối chứng.,Giữ kiến trúc chuỗi; đối chứng hoán vị tuần có kiểm soát.
+RQ4,4,Triệt tiêu các tỷ lệ S06/S07 làm giảm AP.,-0.2960766184569641,0.8315657541314803,AP Test cao hơn đối chứng.,"Hai tỷ lệ suy dẫn, chỉ seed 42."
+RQ1,8,Masked Temporal Attention tăng AP so với mô hình cha.,0.5700851251925099,-0.20945040848132276,Chênh lệch Test đổi chiều giữa các seed.,Ba seed dùng chung phân tập.
+RQ2,8,Attention vượt masked mean pooling.,0.12219263362730493,1.4427342857457504,AP Test cao hơn đối chứng.,IMP02 chỉ có seed 42.
+RQ3,8,Xáo trộn thứ tự tuần làm giảm AP.,-0.9142829227141158,-4.123062611150486,AP Test thấp hơn đối chứng.,Giữ kiến trúc chuỗi; đối chứng hoán vị tuần có kiểm soát.
+RQ4,8,Triệt tiêu các tỷ lệ S06/S07 làm giảm AP.,0.37072269214233344,-0.3809341076665973,AP Test thấp hơn đối chứng.,"Hai tỷ lệ suy dẫn, chỉ seed 42."

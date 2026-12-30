@@ -7,6 +7,10 @@ from scoring import read, score
 from recurrent import sequence_scores
 
 st.set_page_config(page_title="OULAD · Cảnh báo sớm", layout="wide")
+if not st.sidebar.toggle("Mở bản mô phỏng nhập tay", key="manual"):
+    from app.cloud import main
+    main()
+    st.stop()
 root = Path(__file__).parent
 st.caption("OULAD   /   PHÂN TÍCH HỌC TẬP")
 st.title("Cảnh báo sớm nguy cơ không hoàn thành học phần")

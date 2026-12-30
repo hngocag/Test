@@ -7,7 +7,15 @@
 
 Trên Streamlit Community Cloud, chọn nhánh main và tệp app.py.
 
+## Bản Cloud
+
+Mở [ứng dụng OULAD](https://test676444252.streamlit.app/) và chọn một trong sáu màn hình. Chọn Dự báo cá nhân, tuần 4, CASE-001 và nhấn Dự báo. Trong Dự báo nhóm, chọn nhiều mã để xếp hạng Top 10% hoặc 20% và tải CSV.
+
+Mỗi mốc có 44 hồ sơ minh họa. Tuần 4 dùng LR-B, GRU và GRU có chú ý. Tuần 8 dùng RF-A, LSTM và LSTM có chú ý. Bản Cloud tính trực tiếp bằng NumPy với tham số và đầu vào đã xử lý trong data/cloud và data/recurrent.npz. Dữ liệu nguồn, bảng ánh xạ mã sinh viên và checkpoint gốc được giữ ở dự án cục bộ.
+
 ## Demo trong một phút
+
+Bật **Mở bản mô phỏng nhập tay** ở thanh bên để sử dụng các thao tác sau.
 
 1. Mở **Dự báo thử**, chọn CASE-001. Điểm LR-B là 4,70% tại tuần 4 và 52,22% tại tuần 8. Xem ngưỡng riêng của từng mốc.
 2. Chỉnh số bài nộp của một tuần và nhấn Enter. Điểm và đóng góp logit được tính lại. Chọn **Đặt lại dữ liệu** để trở về hồ sơ gốc.
